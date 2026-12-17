@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+title: "RB: Risk-Balanced Incremental Resharding for Trust-Aware IoT Blockchains (code and data, manuscript v15.1)"
+type: software
+authors:
+  - given-names: "Mohammed Falah"
+    family-names: "Abbood"
+version: "v15.1"
+date-released: "2026-12-17"
+license: MIT
+repository-code: "https://github.com/mohammed-salman1986/RB-resharding"
+keywords:
+  - blockchain sharding
+  - resharding
+  - IoT
+  - trust
+  - simulation

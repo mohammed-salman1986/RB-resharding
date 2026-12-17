@@ -19,7 +19,8 @@ Results were produced on Linux with Python 3.13.18 and NumPy 2.5.3 (`ENVIRONMENT
 ## Raw records
 
 The raw per-run records (`*.jsonl`, about 210 MB) are not stored in git. They are published as a separate archive,
-`RB_v15_1_raw_records.zip`. Unzip it in the repository root; it restores every `.jsonl` at its original path
+`RB_v15_1_raw_records.zip`, attached to the [v15.1 release](https://github.com/mohammed-salman1986/RB-resharding/releases/tag/v15.1)
+(and included in the Zenodo archive of that release). Unzip it in the repository root; it restores every `.jsonl` at its original path
 (`results_v1/`, `results_v2/raw/`, `revision/NN_*/`). The analysis scripts need these files; the simulation runners
 recreate them if they are missing (see `REPRODUCE_v3.md`). Per-seed summary tables and CSVs are in git.
 
@@ -53,4 +54,9 @@ Seeds: `SEEDS_v3.md`. History: `CHANGELOG.md`. File status (original / new / mod
 
 ## Citation and license
 
-Citation: [to be added after publication]. License: [to be chosen by the authors].
+Author: Mohammed Falah Abbood.
+
+Citation: see `CITATION.cff` (GitHub shows it under "Cite this repository"). The v15.1 release is archived on Zenodo,
+which assigns it a DOI.
+
+License: MIT (see `LICENSE`).
