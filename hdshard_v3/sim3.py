@@ -148,6 +148,39 @@ def agent_factory(name):
     return S.AGENTS[name]
 
 
+class TrustMemory:
+    """Branch rb-adaptive-memory (V15 action plan, section 3). Long trust memory with a decaying count of
+    suspicion onsets. Works on S, the trust score RB already uses (after the 6-episode minimum and noise), and
+    uses no ground truth and no attack timing. Off unless cfg.extra["trust_memory"] is set.
+      first reading:  L = S, R = 0, B = (S < thr)            (no onset counted)
+      later:          E = 1 if B goes 0 -> 1 (B computed from the ORIGINAL S), else 0
+                      L = lam*L + (1-lam)*S ; R = lam*R + E
+                      alpha = a_max*min(1, R/r_sat)   (mode "adaptive")   or   alpha = a_fixed   (mode "fixed")
+                      G_eff = S - alpha*max(0, S - L)     (never above S, never below 0)"""
+
+    def __init__(self, spec, thr):
+        self.mode = spec.get("mode", "adaptive")
+        assert self.mode in ("adaptive", "fixed")
+        self.lam = float(spec.get("lam", 0.95)); self.thr = float(spec.get("thr", thr))
+        self.a_max = float(spec.get("a_max", 0.5)); self.r_sat = float(spec.get("r_sat", 2.0))
+        self.a_fixed = float(spec.get("a_fixed", 0.5))
+        self.L = self.R = self.B = None
+
+    def step(self, S):
+        S = np.asarray(S, float)
+        B = S < self.thr
+        if self.L is None:
+            self.L, self.R, self.B = S.copy(), np.zeros_like(S), B
+        else:
+            E = (B & ~self.B).astype(float)
+            self.L = self.lam * self.L + (1 - self.lam) * S
+            self.R = self.lam * self.R + E
+            self.B = B
+        alpha = self.a_max * np.minimum(1.0, self.R / self.r_sat) if self.mode == "adaptive" else np.full_like(S, self.a_fixed)
+        G = S - alpha * np.maximum(0.0, S - self.L)
+        return np.clip(G, 0.0, S), alpha
+
+
 def run(cfg: Config, agent_name: str, diag: bool = False, force_every_cycle: bool = False) -> dict:
     """Same order of operations and random streams as hdshard.sim.run/_loop (v2)."""
     env_rng = np.random.default_rng(cfg.seed)
@@ -170,6 +203,9 @@ def run(cfg: Config, agent_name: str, diag: bool = False, force_every_cycle: boo
     phi = net.gen_tx()
     spam_now = not (net.spam_off and not net.last_on)
     use_th = agent_name.endswith("+TH")
+    mem_spec = cfg.extra.get("trust_memory")
+    mem = TrustMemory(mem_spec, cfg.rho_t) if mem_spec else None
+    spell = np.zeros(cfg.N, dtype=int)          # current false-suspicion spell length per node (logging only)
     rows = []
     for cyc in range(cfg.cycles):
         ep = net.episode
@@ -180,6 +216,9 @@ def run(cfg: Config, agent_name: str, diag: bool = False, force_every_cycle: boo
         if cfg.trust_noise > 0:
             nrng = np.random.default_rng([cfg.seed, 999, cyc])
             G_used = np.clip(G_used + cfg.trust_noise * nrng.standard_normal(G_used.size), 0.0, 1.0)
+        if mem is not None:
+            S_orig = G_used
+            G_used, mem_alpha = mem.step(S_orig)
         trig = cyc == 0 or force_every_cycle or risk_trigger(cfg, alloc, G_used, phi)
         agent.train_s = agent.train_cpu_s = agent.infer_s = 0.0
         nlog = len(getattr(agent, "log", []))
@@ -206,6 +245,16 @@ def run(cfg: Config, agent_name: str, diag: bool = False, force_every_cycle: boo
         row.update(episode=int(ep), phase_on=bool(phase_on), spam_on=bool(spam_now),
                    susp=int(s.sum()), missed=int((d & ~s).sum()), false_pos=int((s & ~d).sum()),
                    decide_s=decide_s)
+        if mem is not None:
+            s0 = S_orig < cfg.rho_t
+            row.update(mem_alpha_mean=float(mem_alpha.mean()), mem_extra_susp=int((s & ~s0).sum()),
+                       susp_S=int(s0.sum()), false_pos_S=int((s0 & ~d).sum()), missed_S=int((d & ~s0).sum()))
+        # honest false-suspicion spells (logging only; ground truth never reaches the agent)
+        ended = (~s) & (spell > 0) & (~d)
+        row.update(hon_spell_end_n=int(ended.sum()), hon_spell_end_sum=int(spell[ended].sum()))
+        spell = np.where(s & ~d, spell + 1, 0)
+        if cyc == cfg.cycles - 1:
+            row.update(hon_spell_open_n=int((spell > 0).sum()), hon_spell_open_sum=int(spell.sum()))
         log = getattr(agent, "log", [])
         if trig and len(log) > nlog and isinstance(log[-1], dict):
             row.update({f"log_{k}": (float(v) if isinstance(v, (bool, np.bool_, int, float, np.integer, np.floating)) else v)

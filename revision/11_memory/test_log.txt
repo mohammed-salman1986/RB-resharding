@@ -1,0 +1,26 @@
+# test log 2026-12-17T10:47:18Z, branch rb-adaptive-memory, commit fa982ab
+Ran 10 tests in 2.203s
+
+OK
+ok
+test_sizes_and_repair_floor_with_memory (test_memory.Integration.test_sizes_and_repair_floor_with_memory) ... ok
+test_bounds_random (test_memory.Unit.test_bounds_random) ... ok
+test_constant (test_memory.Unit.test_constant) ... ok
+test_exactly_at_threshold_is_not_suspicion (test_memory.Unit.test_exactly_at_threshold_is_not_suspicion) ... ok
+test_fixed_weight (test_memory.Unit.test_fixed_weight) ... ok
+test_persistent_suspicion_counts_once (test_memory.Unit.test_persistent_suspicion_counts_once) ... ok
+test_recovery_after_transient_error (test_memory.Unit.test_recovery_after_transient_error) ... ok
+test_repeated_attacks_capped (test_memory.Unit.test_repeated_attacks_capped) ... ok
+test_sudden_drop_not_raised (test_memory.Unit.test_sudden_drop_not_raised) ... ok
+test_n20 (test_stats.Same.test_n20) ... ok
+test_random_with_ties_and_zeros (test_stats.Same.test_random_with_ties_and_zeros) ... ok
+test_identity_and_at_limit (test_v3.ExactCondition.test_identity_and_at_limit) ... ok
+test_random_allocations (test_v3.ExactCondition.test_random_allocations) ... ok
+test_reviewer_example (test_v3.ExactCondition.test_reviewer_example) ... ok
+test_feasible_and_infeasible (test_v3.RepairFloor.test_feasible_and_infeasible) ... ok
+ok
+ok
+test_rows (test_v3.Sim3EqualsV2.test_rows) ... ok
+test_rb_and_hybrid (test_v3.VariantsEqualV2.test_rb_and_hybrid) ... ok
+Ran 20 tests in 47.834s
+OK
