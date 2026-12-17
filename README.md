@@ -9,6 +9,7 @@ The simulator is pure Python + NumPy (no GPU, no deep-learning framework). The D
 
     python3 -m venv .venv && . .venv/bin/activate
     pip install -r requirements.txt
+    unzip RB_v15_1_raw_records.zip                 # raw records, see below (the tests read some of them)
     export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
     python3 tests/run_tests.py                     # original (v2) regression tests
     python3 -m unittest discover -s tests_v3 -v    # revision (v3) tests
