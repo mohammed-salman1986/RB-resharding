@@ -1,0 +1,17 @@
+method,honest_nodes_in_over_limit_shards,over_limit_rate
+RB,11.46,0.2062
+Hybrid,12.50,0.2352
+RC,14.82,0.2625
+Trust-based,31.89,0.4983
+TBSD-GA,23.83,0.3852
+TBSD-GA+TH,21.35,0.3381
+TrustBal-DE,23.81,0.3966
+SDE,22.73,0.3659
+SDE+TH,15.32,0.2403
+TrustBal-DE+TH,23.54,0.3778
+TbDd-PPO,24.40,0.4216
+TbDd-PPO+TH,25.52,0.2642
+SmartChain-PPO+TH,24.70,0.4057
+HydraChain-MAPPO+TH,22.42,0.3670
+HD-Shard-Full+TH,15.07,0.2523
+PN-DQN-Full+TH,13.13,0.2273

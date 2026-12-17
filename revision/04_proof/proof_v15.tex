@@ -1,0 +1,18 @@
+% Item 04 — replacement text for v14 p. 10-12 (Proposition 1) and p. 22 (over-limit condition)
+
+\textbf{Proposition 1 (repair floor and repair length).} Fix the shard sizes $n_k$ and the margin $m$, let
+$c_k=\max(f(n_k)-m,0)$, $H=\sum_k H_k$, $C=\sum_k c_k$, and allow a swap of any two nodes in different shards.
+(i) Every allocation with these sizes has $V(x)\ge V_{\min}=\max(0,\,H-C)$.
+(ii) Starting from $x^0$, repair ends with $V=V_{\min}$ after exactly $V(x^0)-V_{\min}$ swaps, and no sequence of swaps reaches $V_{\min}$ with fewer.
+
+\emph{Proof.} (i) $V(x)=\sum_k\max(0,H_k-c_k)\ge\max\bigl(0,\sum_k(H_k-c_k)\bigr)=V_{\min}$.
+(ii) While $V(x)>V_{\min}$ some shard $a$ has $H_a>c_a$, and some shard $j$ has $H_j<c_j$: otherwise $H_k\ge c_k$ for all $k$ and $V(x)=H-C=V_{\min}$. Shard $j$ holds at least one non-suspect, because $H_j<c_j\le f(n_j)<n_j$. Swapping a suspect of $a$ with a non-suspect of $j$ lowers $H_a$ by one and raises $H_j$ by one without exceeding $c_j$, so $V$ falls by exactly one. Repair therefore continues until $V=V_{\min}$ (when $H\le C$, $V=0$), after $V(x^0)-V_{\min}$ swaps. A swap changes the suspect count of two shards by one each, in opposite directions, so it lowers $V$ by at most one; no sequence is shorter. $\square$
+
+\emph{Scope.} The bound counts repair swaps; it is not the number of nodes moved by the final allocation (Steps 3--4 move further nodes) nor its migration cost. When $H>C$ (80 of 3{,}960 RB decisions in the final and confirmation runs), no allocation meets the cap and repair stops at the smallest possible violation $V_{\min}=H-C$. In all 3{,}960 decisions the replay found $V=V_{\min}$ after the decision and exactly $V(x^0)-V_{\min}$ repair swaps (Supplementary Table S11).
+
+% ---- p. 22 replacement
+For shard $k$ let $FP_k$ be its honest suspects (false positives) and $FN_k$ its attackers with $G_i\ge\rho_t$ (missed). Its true attacker count is $A_k=H_k-FP_k+FN_k$, so the shard is over the fault limit if and only if
+\begin{equation}
+H_k-FP_k+FN_k>f(n_k).
+\end{equation}
+At the limit $H_k=f(n_k)$, which margin $m=0$ allows, the shard is over the limit if and only if $FN_k>FP_k$; one missed attacker is not sufficient when the shard also holds a false suspect. On the confirmation seeds at $\sigma=0.10$, 23 shard-cycles in feasible $m=0$ cycles had $H_k=f(n_k)$ and at least one missed attacker; 6 of them stayed within the limit because $FP_k\ge FN_k$. Over all 360 RB runs the corrected condition had no counter-example (Supplementary Table S11).

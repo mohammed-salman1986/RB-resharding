@@ -1,0 +1,156 @@
+{
+ "code_version": "v2-audited",
+ "code_sha256": "af42b119102461ab69cdfff32b1f9f49e54bf655c771ac2f0367c85a9a4a33f1",
+ "stages": [
+  {
+   "stage": "stage6_final",
+   "expected": 1260,
+   "records": 1260,
+   "status": {
+    "ok": 1260
+   },
+   "ok_unique": 1260,
+   "missing": [],
+   "unexpected": [],
+   "duplicates": [],
+   "conflicting": [],
+   "wrong_version": [],
+   "legacy": [],
+   "bad_rows": [],
+   "nonfinite": []
+  },
+  {
+   "stage": "stage7_prior",
+   "expected": 720,
+   "records": 720,
+   "status": {
+    "ok": 720
+   },
+   "ok_unique": 720,
+   "missing": [],
+   "unexpected": [],
+   "duplicates": [],
+   "conflicting": [],
+   "wrong_version": [],
+   "legacy": [],
+   "bad_rows": [],
+   "nonfinite": []
+  },
+  {
+   "stage": "stage8_sde",
+   "expected": 360,
+   "records": 360,
+   "status": {
+    "ok": 360
+   },
+   "ok_unique": 360,
+   "missing": [],
+   "unexpected": [],
+   "duplicates": [],
+   "conflicting": [],
+   "wrong_version": [],
+   "legacy": [],
+   "bad_rows": [],
+   "nonfinite": []
+  },
+  {
+   "stage": "stage7_drl",
+   "expected": 700,
+   "records": 700,
+   "status": {
+    "ok": 700
+   },
+   "ok_unique": 700,
+   "missing": [],
+   "unexpected": [],
+   "duplicates": [],
+   "conflicting": [],
+   "wrong_version": [],
+   "legacy": [],
+   "bad_rows": [],
+   "nonfinite": []
+  },
+  {
+   "stage": "stage7_smart200",
+   "expected": 20,
+   "records": 20,
+   "status": {
+    "ok": 20
+   },
+   "ok_unique": 20,
+   "missing": [],
+   "unexpected": [],
+   "duplicates": [],
+   "conflicting": [],
+   "wrong_version": [],
+   "legacy": [],
+   "bad_rows": [],
+   "nonfinite": []
+  },
+  {
+   "stage": "stage8_budget",
+   "expected": 150,
+   "records": 150,
+   "status": {
+    "ok": 150
+   },
+   "ok_unique": 150,
+   "missing": [],
+   "unexpected": [],
+   "duplicates": [],
+   "conflicting": [],
+   "wrong_version": [],
+   "legacy": [],
+   "bad_rows": [],
+   "nonfinite": []
+  },
+  {
+   "stage": "stage6_qsearch",
+   "expected": 160,
+   "records": 160,
+   "status": {
+    "ok": 160
+   },
+   "ok_unique": 160,
+   "missing": [],
+   "unexpected": [],
+   "duplicates": [],
+   "conflicting": [],
+   "wrong_version": [],
+   "legacy": [],
+   "bad_rows": [],
+   "nonfinite": []
+  }
+ ],
+ "random": {
+  "settings_seeds": 180,
+  "random_present": 180,
+  "missing": [],
+  "min_random_thr": 0.06361277725934122
+ },
+ "confirm": {
+  "stage": {
+   "stage": "stage9_confirm",
+   "expected": 1440,
+   "records": 1440,
+   "status": {
+    "ok": 1440
+   },
+   "ok_unique": 1440,
+   "missing": [],
+   "unexpected": [],
+   "duplicates": [],
+   "conflicting": [],
+   "wrong_version": [],
+   "legacy": [],
+   "bad_rows": [],
+   "nonfinite": []
+  },
+  "random": {
+   "settings_seeds": 180,
+   "random_present": 180,
+   "missing": [],
+   "min_random_thr": 0.06475060247150202
+  }
+ }
+}

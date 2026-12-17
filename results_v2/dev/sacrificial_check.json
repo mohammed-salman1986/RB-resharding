@@ -1,0 +1,472 @@
+{
+ "HD-Shard+TH|0": {
+  "v2": {
+   "thr": 0.14977838257175893,
+   "over_shards": 22,
+   "max_att_in_one_shard": 11,
+   "sacrificial_cycles": 8,
+   "detected": 22,
+   "undetected": 0
+  },
+  "v1": {
+   "thr": 0.1791074979831613,
+   "over_shards": 12,
+   "max_att_in_one_shard": 13,
+   "sacrificial_cycles": 9,
+   "detected": 12,
+   "undetected": 0
+  }
+ },
+ "HD-Shard+TH|1": {
+  "v2": {
+   "thr": 0.1580253958180269,
+   "over_shards": 18,
+   "max_att_in_one_shard": 13,
+   "sacrificial_cycles": 8,
+   "detected": 18,
+   "undetected": 0
+  },
+  "v1": {
+   "thr": 0.18650315681063037,
+   "over_shards": 11,
+   "max_att_in_one_shard": 13,
+   "sacrificial_cycles": 9,
+   "detected": 10,
+   "undetected": 1
+  }
+ },
+ "HD-Shard+TH|2": {
+  "v2": {
+   "thr": 0.2785330469427489,
+   "over_shards": 0,
+   "max_att_in_one_shard": 4,
+   "sacrificial_cycles": 0,
+   "detected": 0,
+   "undetected": 0
+  },
+  "v1": {
+   "thr": 0.28085983770449763,
+   "over_shards": 0,
+   "max_att_in_one_shard": 4,
+   "sacrificial_cycles": 0,
+   "detected": 0,
+   "undetected": 0
+  }
+ },
+ "HD-Shard+TH|3": {
+  "v2": {
+   "thr": 0.2729071973016146,
+   "over_shards": 2,
+   "max_att_in_one_shard": 5,
+   "sacrificial_cycles": 0,
+   "detected": 0,
+   "undetected": 2
+  },
+  "v1": {
+   "thr": 0.27026800950062363,
+   "over_shards": 1,
+   "max_att_in_one_shard": 6,
+   "sacrificial_cycles": 0,
+   "detected": 0,
+   "undetected": 1
+  }
+ },
+ "HD-Shard+TH|4": {
+  "v2": {
+   "thr": 0.2806619334606131,
+   "over_shards": 0,
+   "max_att_in_one_shard": 3,
+   "sacrificial_cycles": 0,
+   "detected": 0,
+   "undetected": 0
+  },
+  "v1": {
+   "thr": 0.2800108920598491,
+   "over_shards": 0,
+   "max_att_in_one_shard": 4,
+   "sacrificial_cycles": 0,
+   "detected": 0,
+   "undetected": 0
+  }
+ },
+ "HD-Shard+TH|5": {
+  "v2": {
+   "thr": 0.2788888089745208,
+   "over_shards": 0,
+   "max_att_in_one_shard": 4,
+   "sacrificial_cycles": 0,
+   "detected": 0,
+   "undetected": 0
+  },
+  "v1": {
+   "thr": 0.2781205073227783,
+   "over_shards": 0,
+   "max_att_in_one_shard": 4,
+   "sacrificial_cycles": 0,
+   "detected": 0,
+   "undetected": 0
+  }
+ },
+ "HD-Shard+TH|6": {
+  "v2": {
+   "thr": 0.2772484332845035,
+   "over_shards": 0,
+   "max_att_in_one_shard": 4,
+   "sacrificial_cycles": 0,
+   "detected": 0,
+   "undetected": 0
+  },
+  "v1": {
+   "thr": 0.2761073845677093,
+   "over_shards": 1,
+   "max_att_in_one_shard": 4,
+   "sacrificial_cycles": 0,
+   "detected": 0,
+   "undetected": 1
+  }
+ },
+ "HD-Shard+TH|7": {
+  "v2": {
+   "thr": 0.13935758160333062,
+   "over_shards": 19,
+   "max_att_in_one_shard": 13,
+   "sacrificial_cycles": 11,
+   "detected": 19,
+   "undetected": 0
+  },
+  "v1": {
+   "thr": 0.13964924104574006,
+   "over_shards": 19,
+   "max_att_in_one_shard": 13,
+   "sacrificial_cycles": 11,
+   "detected": 19,
+   "undetected": 0
+  }
+ },
+ "HD-Shard+TH|8": {
+  "v2": {
+   "thr": 0.16243729661361184,
+   "over_shards": 16,
+   "max_att_in_one_shard": 13,
+   "sacrificial_cycles": 11,
+   "detected": 15,
+   "undetected": 1
+  },
+  "v1": {
+   "thr": 0.27708927162221,
+   "over_shards": 0,
+   "max_att_in_one_shard": 4,
+   "sacrificial_cycles": 0,
+   "detected": 0,
+   "undetected": 0
+  }
+ },
+ "HD-Shard+TH|9": {
+  "v2": {
+   "thr": 0.14298309596151407,
+   "over_shards": 21,
+   "max_att_in_one_shard": 12,
+   "sacrificial_cycles": 10,
+   "detected": 21,
+   "undetected": 0
+  },
+  "v1": {
+   "thr": 0.2681439895625758,
+   "over_shards": 2,
+   "max_att_in_one_shard": 5,
+   "sacrificial_cycles": 0,
+   "detected": 0,
+   "undetected": 2
+  }
+ },
+ "Trust-based|0": {
+  "v2": {
+   "thr": 0.27965481604025605,
+   "over_shards": 0,
+   "max_att_in_one_shard": 3,
+   "sacrificial_cycles": 0,
+   "detected": 0,
+   "undetected": 0
+  },
+  "v1": {
+   "thr": 0.2806805281218554,
+   "over_shards": 0,
+   "max_att_in_one_shard": 3,
+   "sacrificial_cycles": 0,
+   "detected": 0,
+   "undetected": 0
+  }
+ },
+ "Trust-based|1": {
+  "v2": {
+   "thr": 0.27767454043322076,
+   "over_shards": 0,
+   "max_att_in_one_shard": 3,
+   "sacrificial_cycles": 0,
+   "detected": 0,
+   "undetected": 0
+  },
+  "v1": {
+   "thr": 0.2739639042727364,
+   "over_shards": 1,
+   "max_att_in_one_shard": 4,
+   "sacrificial_cycles": 0,
+   "detected": 0,
+   "undetected": 1
+  }
+ },
+ "Trust-based|2": {
+  "v2": {
+   "thr": 0.2792083929400935,
+   "over_shards": 0,
+   "max_att_in_one_shard": 3,
+   "sacrificial_cycles": 0,
+   "detected": 0,
+   "undetected": 0
+  },
+  "v1": {
+   "thr": 0.27718810531303384,
+   "over_shards": 0,
+   "max_att_in_one_shard": 3,
+   "sacrificial_cycles": 0,
+   "detected": 0,
+   "undetected": 0
+  }
+ },
+ "Trust-based|3": {
+  "v2": {
+   "thr": 0.2782847227473621,
+   "over_shards": 0,
+   "max_att_in_one_shard": 4,
+   "sacrificial_cycles": 0,
+   "detected": 0,
+   "undetected": 0
+  },
+  "v1": {
+   "thr": 0.2769961389620861,
+   "over_shards": 0,
+   "max_att_in_one_shard": 4,
+   "sacrificial_cycles": 0,
+   "detected": 0,
+   "undetected": 0
+  }
+ },
+ "Trust-based|4": {
+  "v2": {
+   "thr": 0.27992089565887424,
+   "over_shards": 0,
+   "max_att_in_one_shard": 3,
+   "sacrificial_cycles": 0,
+   "detected": 0,
+   "undetected": 0
+  },
+  "v1": {
+   "thr": 0.2776522803453023,
+   "over_shards": 0,
+   "max_att_in_one_shard": 3,
+   "sacrificial_cycles": 0,
+   "detected": 0,
+   "undetected": 0
+  }
+ },
+ "Trust-based|5": {
+  "v2": {
+   "thr": 0.27985237790750284,
+   "over_shards": 0,
+   "max_att_in_one_shard": 3,
+   "sacrificial_cycles": 0,
+   "detected": 0,
+   "undetected": 0
+  },
+  "v1": {
+   "thr": 0.2770930853432027,
+   "over_shards": 0,
+   "max_att_in_one_shard": 3,
+   "sacrificial_cycles": 0,
+   "detected": 0,
+   "undetected": 0
+  }
+ },
+ "Trust-based|6": {
+  "v2": {
+   "thr": 0.27740839198369105,
+   "over_shards": 0,
+   "max_att_in_one_shard": 3,
+   "sacrificial_cycles": 0,
+   "detected": 0,
+   "undetected": 0
+  },
+  "v1": {
+   "thr": 0.2783270679784142,
+   "over_shards": 0,
+   "max_att_in_one_shard": 3,
+   "sacrificial_cycles": 0,
+   "detected": 0,
+   "undetected": 0
+  }
+ },
+ "Trust-based|7": {
+  "v2": {
+   "thr": 0.2783390265975845,
+   "over_shards": 0,
+   "max_att_in_one_shard": 3,
+   "sacrificial_cycles": 0,
+   "detected": 0,
+   "undetected": 0
+  },
+  "v1": {
+   "thr": 0.277359947482253,
+   "over_shards": 0,
+   "max_att_in_one_shard": 3,
+   "sacrificial_cycles": 0,
+   "detected": 0,
+   "undetected": 0
+  }
+ },
+ "Trust-based|8": {
+  "v2": {
+   "thr": 0.27920245718848596,
+   "over_shards": 0,
+   "max_att_in_one_shard": 3,
+   "sacrificial_cycles": 0,
+   "detected": 0,
+   "undetected": 0
+  },
+  "v1": {
+   "thr": 0.27912379430456397,
+   "over_shards": 0,
+   "max_att_in_one_shard": 3,
+   "sacrificial_cycles": 0,
+   "detected": 0,
+   "undetected": 0
+  }
+ },
+ "Trust-based|9": {
+  "v2": {
+   "thr": 0.27663899024891775,
+   "over_shards": 0,
+   "max_att_in_one_shard": 4,
+   "sacrificial_cycles": 0,
+   "detected": 0,
+   "undetected": 0
+  },
+  "v1": {
+   "thr": 0.27649661969186906,
+   "over_shards": 0,
+   "max_att_in_one_shard": 4,
+   "sacrificial_cycles": 0,
+   "detected": 0,
+   "undetected": 0
+  }
+ },
+ "Trust-Safe-CST-RB+TH|0": {
+  "v2": {
+   "thr": 0.2888876813640155,
+   "over_shards": 2,
+   "max_att_in_one_shard": 4,
+   "sacrificial_cycles": 0,
+   "detected": 0,
+   "undetected": 2
+  },
+  "v1": null
+ },
+ "Trust-Safe-CST-RB+TH|1": {
+  "v2": {
+   "thr": 0.28378795117800365,
+   "over_shards": 0,
+   "max_att_in_one_shard": 4,
+   "sacrificial_cycles": 0,
+   "detected": 0,
+   "undetected": 0
+  },
+  "v1": null
+ },
+ "Trust-Safe-CST-RB+TH|2": {
+  "v2": {
+   "thr": 0.2952965933573997,
+   "over_shards": 0,
+   "max_att_in_one_shard": 4,
+   "sacrificial_cycles": 0,
+   "detected": 0,
+   "undetected": 0
+  },
+  "v1": null
+ },
+ "Trust-Safe-CST-RB+TH|3": {
+  "v2": {
+   "thr": 0.2866300095848334,
+   "over_shards": 0,
+   "max_att_in_one_shard": 3,
+   "sacrificial_cycles": 0,
+   "detected": 0,
+   "undetected": 0
+  },
+  "v1": null
+ },
+ "Trust-Safe-CST-RB+TH|4": {
+  "v2": {
+   "thr": 0.28101629239581727,
+   "over_shards": 0,
+   "max_att_in_one_shard": 3,
+   "sacrificial_cycles": 0,
+   "detected": 0,
+   "undetected": 0
+  },
+  "v1": null
+ },
+ "Trust-Safe-CST-RB+TH|5": {
+  "v2": {
+   "thr": 0.28801037989393374,
+   "over_shards": 0,
+   "max_att_in_one_shard": 3,
+   "sacrificial_cycles": 0,
+   "detected": 0,
+   "undetected": 0
+  },
+  "v1": null
+ },
+ "Trust-Safe-CST-RB+TH|6": {
+  "v2": {
+   "thr": 0.2905798661032002,
+   "over_shards": 0,
+   "max_att_in_one_shard": 4,
+   "sacrificial_cycles": 0,
+   "detected": 0,
+   "undetected": 0
+  },
+  "v1": null
+ },
+ "Trust-Safe-CST-RB+TH|7": {
+  "v2": {
+   "thr": 0.29294256067663205,
+   "over_shards": 0,
+   "max_att_in_one_shard": 4,
+   "sacrificial_cycles": 0,
+   "detected": 0,
+   "undetected": 0
+  },
+  "v1": null
+ },
+ "Trust-Safe-CST-RB+TH|8": {
+  "v2": {
+   "thr": 0.2655519724152417,
+   "over_shards": 4,
+   "max_att_in_one_shard": 5,
+   "sacrificial_cycles": 0,
+   "detected": 0,
+   "undetected": 4
+  },
+  "v1": null
+ },
+ "Trust-Safe-CST-RB+TH|9": {
+  "v2": {
+   "thr": 0.28595770575088725,
+   "over_shards": 0,
+   "max_att_in_one_shard": 4,
+   "sacrificial_cycles": 0,
+   "detected": 0,
+   "undetected": 0
+  },
+  "v1": null
+ }
+}

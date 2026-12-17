@@ -1,0 +1,9 @@
+seed_group,contrast,difference_pp,ci_low,ci_high
+200,RB/full minus RB/early,3.521,2.0259,4.8775
+200,RB/full minus Hybrid/full,-3.1055,-4.4727,-1.6992
+200,RB/full minus binary/full,-2.9688,-4.4531,-1.582
+200,RB/full minus SDE+TH/full,3.9844,2.8125,5.1953
+300,RB/full minus RB/early,3.5831,2.0969,5.0763
+300,RB/full minus Hybrid/full,-2.2266,-3.6914,-0.957
+300,RB/full minus binary/full,-3.0469,-4.2188,-1.9336
+300,RB/full minus SDE+TH/full,4.1992,3.1445,5.332

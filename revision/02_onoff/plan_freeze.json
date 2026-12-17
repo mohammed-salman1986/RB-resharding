@@ -1,0 +1,14 @@
+{
+ "frozen_utc": "2026-12-16T23:32:57+00:00",
+ "plan_text_sha256": "3b76624f3500c244edeb7f0b5ae282e68f73389e6fd2b8afd6fc12034006211b",
+ "v2_package_sha256": "af42b119102461ab69cdfff32b1f9f49e54bf655c771ac2f0367c85a9a4a33f1",
+ "v3_code_sha256": "642152041f1e1999d1beb287104662859a8a087052bc8bad06f551902e950346",
+ "analysis_sha256": "22c4c9d15cc6bb3a9ddfc9ce8d02282737e65e9001ee52237bd302ce27ca37e0",
+ "runs_started": true,
+ "runs": 1440,
+ "runs_ok": 1440,
+ "record_code_sha256": [
+  "642152041f1e1999d1beb287104662859a8a087052bc8bad06f551902e950346"
+ ],
+ "note": "see CHANGES_AFTER_FREEZE.md"
+}

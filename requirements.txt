@@ -1,0 +1,4 @@
+# Results were produced with Python 3.13.18 and numpy 2.5.3 (Linux x86_64, one BLAS thread per run).
+numpy==2.5.3
+# only for analyze.py figures (not needed for RB, the simulator or the paper tables):
+matplotlib==3.11.2

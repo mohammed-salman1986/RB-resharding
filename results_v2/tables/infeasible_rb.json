@@ -1,0 +1,11 @@
+{
+ "h=20": {
+  "infeasible_frac": 0.004166666666666667,
+  "cycles": 240
+ },
+ "h=30": {
+  "infeasible_frac": 0.12916666666666668,
+  "cycles": 240
+ },
+ "code_version": "v2-audited"
+}

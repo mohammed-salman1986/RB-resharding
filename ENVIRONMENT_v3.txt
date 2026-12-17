@@ -1,0 +1,7 @@
+Revision runs (v3) were produced on:
+  OS        Linux 6.18.44-fc-v2771 x86_64
+  CPU cores 4 (runs in parallel processes, one BLAS thread each: OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1)
+  Python    3.13.18
+  numpy     2.5.3   (simulator, methods, statistics)
+  matplotlib 3.11.2  (figures only; also needed by make_tables.sh of v2)
+No other package is needed. requirements.txt is unchanged from v2 (numpy==2.5.3, matplotlib==3.11.2).
