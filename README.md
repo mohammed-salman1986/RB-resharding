@@ -1,5 +1,7 @@
 # RB: Risk-Balanced Incremental Resharding for Trust-Aware IoT Blockchains
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25332746.svg)](https://doi.org/10.5281/zenodo.25332746)
+
 Code, analysis scripts and summary outputs for the paper
 *Risk-Balanced Incremental Resharding for Trust-Aware IoT Blockchains* (manuscript version v15.1).
 
@@ -56,7 +58,10 @@ Seeds: `SEEDS_v3.md`. History: `CHANGELOG.md`. File status (original / new / mod
 
 Author: Mohammed Falah Abbood.
 
-Citation: see `CITATION.cff` (GitHub shows it under "Cite this repository"). The v15.1 release is archived on Zenodo,
-which assigns it a DOI.
+Citation: see `CITATION.cff` (GitHub shows it under "Cite this repository"). The v15.1 release (code and raw records) is archived on Zenodo:
+https://doi.org/10.5281/zenodo.25332746
+
+    Abbood, M. F. (2026). RB: Risk-Balanced Incremental Resharding for Trust-Aware IoT Blockchains
+    (code and data, manuscript v15.1) (Version v15.1). Zenodo. https://doi.org/10.5281/zenodo.25332746
 
 License: MIT (see `LICENSE`).

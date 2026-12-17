@@ -5,6 +5,7 @@ type: software
 authors:
   - given-names: "Mohammed Falah"
     family-names: "Abbood"
+doi: "10.5281/zenodo.25332746"
 version: "v15.1"
 date-released: "2026-12-17"
 license: MIT
