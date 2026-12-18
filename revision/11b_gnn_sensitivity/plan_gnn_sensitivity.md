@@ -22,3 +22,15 @@ complete (every pair of nodes exchanges at least one transaction; density 1.000 
 negative-pair term (eq. 9-10) is empty by construction and the repulsion works only through the edge term (eq. 8).
 Exploratory addition, same seeds and settings: graph sparsified to each node's k strongest edges (k = 5, 10, symmetrised),
 which makes non-edge suspect pairs exist. Reported separately as exploratory; the pre-stated robustness rule is applied to it too.
+
+## Correction addendum (18 Dec 2026, after the expert's second review)
+1. The analysis printed the mean number of accepted non-edge suspect pairs with format .0f, so positive means below 0.5
+   appeared as "0". Corrected to .4f; the CSV (pairs_by_cycle.csv) keeps full precision; positive cycles are counted
+   before rounding; missing values are kept apart from zero. Reference variant, cycles 1-11: 100/8 220 cycles, 29 positive,
+   mean 0.1305 of 400, maximum cycle mean 2.47; 50/4 220 cycles, 6 positive, mean 0.0699 of 200, maximum 5.19.
+2. The statement "the graph is complete in every cycle (density 1.000), so the term is empty" was wrong: it was based on one
+   generated matrix and on the rounded pair count. Per-decision density from the positive off-diagonal entries, each pair
+   once (graph_density_check.py): mean 0.9996 (min 0.9988 at 100/8, 0.9976 at 50/4). Corrected wording: the synthetic graph
+   was near-complete, non-edge suspect pairs were rare, and the sampled repulsion term rarely contributed.
+3. knn5/knn10 stay exploratory: edge removal also changes message passing and does not isolate the repulsion term; their
+   Holm p values (0.016, 0.024 at 100/8) refer to the comparison with the GNN-OSS reference only.
