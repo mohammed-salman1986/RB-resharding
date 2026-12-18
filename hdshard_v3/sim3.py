@@ -17,6 +17,13 @@ v3 environment switches (cfg.extra, all default off = v2 behaviour):
   spam_valid   : bool  item 09: count attacker-attacker transactions as valid throughput (v2 discards them);
                        separates "ignored transactions" from "extra load"
   force_trigger: bool  reshard (and train) in every cycle (item 07); v2: only when the risk evaluator triggers
+  traffic_source: "synthetic" (default, v2) | "ethereum"  Ethereum-trace traffic (expert spec, Dec 2026).
+                 With "ethereum": trace_npz = path of the prepared windows (array B, shape (cycles+1, N, N),
+                 symmetric record counts, zero diagonal), trace_scale = fixed calibration factor for this N,
+                 trace_mode = "calibrated" (default: mean = scale*B, +spam for attacker pairs, normal draw with
+                 cv 0.3, clip, upper triangle mirrored - the v2 order) | "raw" (sensitivity: phi = B + spam
+                 once, no draw). Community drift is not applied on top of the trace. Window k is the traffic of
+                 the k-th gen_tx call: window 0 is observed before decision 0, window t+1 evaluates decision t.
 """
 from __future__ import annotations
 
@@ -45,6 +52,22 @@ class Network3(Network):
         if self.trust_model == "beta":
             self.alpha_b = np.ones(cfg.N)
             self.beta_b = np.ones(cfg.N)
+        self.traffic = cfg.extra.get("traffic_source", "synthetic")
+        if self.traffic == "ethereum":
+            z = np.load(cfg.extra["trace_npz"])
+            self.trace_B = z["B"].astype(float)
+            assert self.trace_B.shape[1:] == (cfg.N, cfg.N) and self.trace_B.shape[0] >= cfg.cycles + 1
+            self.trace_scale = float(cfg.extra["trace_scale"])
+            self.trace_mode = cfg.extra.get("trace_mode", "calibrated")
+            self.trace_k = 0
+            self.spam_injections = 0
+        elif self.traffic != "synthetic":
+            raise ValueError(self.traffic)
+
+    def drift(self) -> None:
+        if self.traffic == "ethereum":
+            return                                   # no synthetic community drift on top of the trace
+        super().drift()
 
     def colluding(self) -> bool:
         p = self.cfg.onoff_period
@@ -107,6 +130,8 @@ class Network3(Network):
         return c.trust_ema * G_prev + (1 - c.trust_ema) * Gn
 
     def gen_tx(self):
+        if self.traffic == "ethereum":
+            return self._trace_tx()
         if not (self.spam_off and not self.last_on):
             return super().gen_tx()
         saved = self.cfg.tx_spam_mean
@@ -115,6 +140,29 @@ class Network3(Network):
             return super().gen_tx()                  # same number of random draws as with spam
         finally:
             self.cfg.tx_spam_mean = saved
+
+
+    def _trace_tx(self):
+        c = self.cfg
+        B = self.trace_B[self.trace_k]
+        self.trace_k += 1
+        spam = 0.0 if (self.spam_off and not self.last_on) else c.tx_spam_mean
+        both_bad = self.dishonest[:, None] & self.dishonest[None, :]
+        self.spam_injections += 1
+        if self.trace_mode == "raw":                 # sensitivity: recorded counts, spam added once, no draw
+            phi = np.triu(B + both_bad * spam, 1)
+            return phi + phi.T
+        mean = self.trace_scale * B + both_bad * spam    # replaces the community means 10 / 2 of v2
+        phi = self.tx_rng.normal(mean, c.tx_cv * mean)
+        phi = np.clip(phi, 0.0, None)
+        phi = np.triu(phi, 1)
+        return phi + phi.T
+
+
+def _sha(a) -> str:
+    import hashlib
+    a = np.ascontiguousarray(a)
+    return hashlib.sha256(a.tobytes() + str(a.dtype).encode() + str(a.shape).encode()).hexdigest()[:16]
 
 
 def _evaluate_spam_valid(cfg, net, alloc, phi):
@@ -168,6 +216,8 @@ def run(cfg: Config, agent_name: str, diag: bool = False, force_every_cycle: boo
         G = net.run_episode(alloc, G)
         hist.append(G)
     phi = net.gen_tx()
+    if net.traffic == "ethereum":
+        phi0_sha, alloc0_sha = _sha(phi), _sha(alloc)
     spam_now = not (net.spam_off and not net.last_on)
     use_th = agent_name.endswith("+TH")
     rows = []
@@ -206,6 +256,11 @@ def run(cfg: Config, agent_name: str, diag: bool = False, force_every_cycle: boo
         row.update(episode=int(ep), phase_on=bool(phase_on), spam_on=bool(spam_now),
                    susp=int(s.sum()), missed=int((d & ~s).sum()), false_pos=int((s & ~d).sum()),
                    decide_s=decide_s)
+        if net.traffic == "ethereum":                # fingerprints for the cross-method identity test
+            row.update(phi_sha=_sha(phi), traffic_volume=float(np.triu(phi, 1).sum()),
+                       model_volume_B=float(np.triu(net.trace_B[net.trace_k - 1], 1).sum()))
+            if cyc == 0:
+                row.update(phi0_sha=phi0_sha, dish_sha=_sha(d), alloc0_sha=alloc0_sha)
         log = getattr(agent, "log", [])
         if trig and len(log) > nlog and isinstance(log[-1], dict):
             row.update({f"log_{k}": (float(v) if isinstance(v, (bool, np.bool_, int, float, np.integer, np.floating)) else v)

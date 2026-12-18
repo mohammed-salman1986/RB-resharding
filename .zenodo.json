@@ -1,7 +1,7 @@
 {
-  "title": "RB: Risk-Balanced Incremental Resharding for Trust-Aware IoT Blockchains (code and data, manuscript v15.1)",
+  "title": "RB: Risk-Balanced Incremental Resharding for Trust-Aware IoT Blockchains (code and data, manuscript v15.3)",
   "upload_type": "software",
-  "description": "Simulator, analysis scripts, summary outputs and raw per-run records (RB_v15_1_raw_records.zip, unzip at the repository root) for the manuscript <i>Risk-Balanced Incremental Resharding for Trust-Aware IoT Blockchains</i>, version v15.1.",
+  "description": "Simulator, analysis scripts, summary outputs and raw per-run records (RB_v15_3_raw_records.zip, unzip at the repository root) for the manuscript <i>Risk-Balanced Incremental Resharding for Trust-Aware IoT Blockchains</i>, version v15.3.",
   "creators": [
     {"name": "Abbood, Mohammed Falah"}
   ],

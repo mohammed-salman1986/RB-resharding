@@ -17,6 +17,8 @@
 | 1000–1002 | item 11, development of the 2026 baselines (exploration only) | v3 |
 | 1200–1239 | item 11, baselines published in 2026 | v3 |
 | 1300–1319 | item 11b, GNN-OSS sensitivity (development seeds, separate from the test) | v3 |
+| 1400–1439 | item 11c, HMMShard shard-size diagnostic | v3 |
+| 100–119, 200–219 (Ethereum) | sections 6.14 and item 13: trace segments of the recorded Ethereum traffic (`revision/12_ethereum/`, `revision/13_eth2026/`) | v3 |
 
 A seed fixes the dishonest set, the communities and the initial allocation; traffic/drift and voting use separate
 streams (`[seed, 2026, 1]`, `[seed, 2026, 2]`). New random streams of v3: shuffled weights `[seed, 10101, path]`

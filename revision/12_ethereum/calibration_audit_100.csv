@@ -1,0 +1,26 @@
+seed,source,addr_sha,perm_sha,raw_B_sha,D4_equals_D8,model_volume_B_D4,model_volume_B_D8
+10,exploration trace file (used by both D=4 and D=8),b12210d31fe10788,36f27f2b0a75565f,0abc8c87c714f820,same file,,
+11,exploration trace file (used by both D=4 and D=8),0cd0a407bf8d4981,900e3e66d7f58505,71e36883e062184b,same file,,
+12,exploration trace file (used by both D=4 and D=8),61711421afae0907,a2f5fa15be87aaeb,365e97658688a37c,same file,,
+13,exploration trace file (used by both D=4 and D=8),bdfb28d68e3be030,a1a7e961f6d1e062,fb5d94c9c3512443,same file,,
+14,exploration trace file (used by both D=4 and D=8),48f689e40be50c49,2fbb5a63c4c46e8d,3b218082466bbe5d,same file,,
+200,"batch-2 runs, case 2 (100/4) vs case 3 (100/8), Random",revision/12_ethereum/traces/seed200_N100_bfs.npz,,,True,426484.0,426484.0
+201,"batch-2 runs, case 2 (100/4) vs case 3 (100/8), Random",revision/12_ethereum/traces/seed201_N100_bfs.npz,,,True,215931.0,215931.0
+202,"batch-2 runs, case 2 (100/4) vs case 3 (100/8), Random",revision/12_ethereum/traces/seed202_N100_bfs.npz,,,True,271555.0,271555.0
+203,"batch-2 runs, case 2 (100/4) vs case 3 (100/8), Random",revision/12_ethereum/traces/seed203_N100_bfs.npz,,,True,294544.0,294544.0
+204,"batch-2 runs, case 2 (100/4) vs case 3 (100/8), Random",revision/12_ethereum/traces/seed204_N100_bfs.npz,,,True,481255.0,481255.0
+205,"batch-2 runs, case 2 (100/4) vs case 3 (100/8), Random",revision/12_ethereum/traces/seed205_N100_bfs.npz,,,True,440435.0,440435.0
+206,"batch-2 runs, case 2 (100/4) vs case 3 (100/8), Random",revision/12_ethereum/traces/seed206_N100_bfs.npz,,,True,528490.0,528490.0
+207,"batch-2 runs, case 2 (100/4) vs case 3 (100/8), Random",revision/12_ethereum/traces/seed207_N100_bfs.npz,,,True,585715.0,585715.0
+208,"batch-2 runs, case 2 (100/4) vs case 3 (100/8), Random",revision/12_ethereum/traces/seed208_N100_bfs.npz,,,True,687725.0,687725.0
+209,"batch-2 runs, case 2 (100/4) vs case 3 (100/8), Random",revision/12_ethereum/traces/seed209_N100_bfs.npz,,,True,766777.0,766777.0
+210,"batch-2 runs, case 2 (100/4) vs case 3 (100/8), Random",revision/12_ethereum/traces/seed210_N100_bfs.npz,,,True,634421.0,634421.0
+211,"batch-2 runs, case 2 (100/4) vs case 3 (100/8), Random",revision/12_ethereum/traces/seed211_N100_bfs.npz,,,True,499920.0,499920.0
+212,"batch-2 runs, case 2 (100/4) vs case 3 (100/8), Random",revision/12_ethereum/traces/seed212_N100_bfs.npz,,,True,692574.0,692574.0
+213,"batch-2 runs, case 2 (100/4) vs case 3 (100/8), Random",revision/12_ethereum/traces/seed213_N100_bfs.npz,,,True,705409.0,705409.0
+214,"batch-2 runs, case 2 (100/4) vs case 3 (100/8), Random",revision/12_ethereum/traces/seed214_N100_bfs.npz,,,True,624006.0,624006.0
+215,"batch-2 runs, case 2 (100/4) vs case 3 (100/8), Random",revision/12_ethereum/traces/seed215_N100_bfs.npz,,,True,753109.0,753109.0
+216,"batch-2 runs, case 2 (100/4) vs case 3 (100/8), Random",revision/12_ethereum/traces/seed216_N100_bfs.npz,,,True,581102.0,581102.0
+217,"batch-2 runs, case 2 (100/4) vs case 3 (100/8), Random",revision/12_ethereum/traces/seed217_N100_bfs.npz,,,True,606475.0,606475.0
+218,"batch-2 runs, case 2 (100/4) vs case 3 (100/8), Random",revision/12_ethereum/traces/seed218_N100_bfs.npz,,,True,621158.0,621158.0
+219,"batch-2 runs, case 2 (100/4) vs case 3 (100/8), Random",revision/12_ethereum/traces/seed219_N100_bfs.npz,,,True,306915.0,306915.0

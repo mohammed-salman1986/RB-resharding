@@ -1,0 +1,19 @@
+\begin{table}[ht]
+\centering
+\footnotesize
+\caption{Ethereum traffic, segments 200--219, top-active sample (sensitivity): RB $-$ method, throughput relative to Random (mean over 20 segments). Bold: Holm-adjusted exact Wilcoxon $p<0.05$ (Holm over the methods of the batch, per setting and metric). $^\dagger$: significant on synthetic traffic with the opposite sign.}
+\label{tab:eth_batch2_thr_rel}
+\begin{tabular}{lrrrrrrrrr}
+\hline
+Method & S1 & S2 & S3 & S4 & S5 & S6 & S7 & S8 & S9 \\
+\hline
+Random & \textbf{+0.97} & \textbf{+1.01} & \textbf{+1.29} & \textbf{+0.85} & \textbf{+1.33} & \textbf{+1.29} & \textbf{+1.19} & \textbf{+1.20} & \textbf{+2.54} \\
+Hybrid & \textbf{-0.33} & \textbf{-0.11} & \textbf{-0.33} & \textbf{-0.19} & \textbf{-0.32} & -0.21 & -0.13$^\dagger$ & \textbf{-0.28} & -0.14 \\
+Trust-based & \textbf{+0.66} & \textbf{+0.95} & \textbf{+0.94} & \textbf{+0.78} & \textbf{+0.98} & \textbf{+0.98} & \textbf{+0.97} & \textbf{+1.00} & \textbf{+2.69} \\
+TBSD+TH & \textbf{+0.73} & \textbf{+0.96} & \textbf{+0.96} & \textbf{+0.78} & \textbf{+1.00} & \textbf{+0.98} & \textbf{+0.91} & \textbf{+0.93} & \textbf{+2.23} \\
+SDE+TH & \textbf{+0.73} & \textbf{+0.98} & \textbf{+0.97} & \textbf{+0.82} & \textbf{+1.02} & \textbf{+0.99} & \textbf{+0.91} & \textbf{+0.96} & \textbf{+1.87} \\
+HD-Shard+TH & -0.05 & \textbf{+0.19} & +0.16 & +0.11 & +0.16 & +0.13 & +0.13 & +0.10 & -0.14$^\dagger$ \\
+PN-DQN+TH & +0.01$^\dagger$ & \textbf{+0.27} & +0.16 & +0.09 & +0.07 & +0.01 & -0.02 & +0.09 & +0.13 \\
+\hline
+\end{tabular}
+\end{table}

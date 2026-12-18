@@ -1,0 +1,30 @@
+\begin{table}[ht]
+\centering
+\footnotesize
+\caption{Ethereum traffic, connected sample: RB $-$ method over the nine settings. Range of the mean difference (20 segments per setting) and number of settings in which RB is significantly better / worse (Holm-adjusted exact Wilcoxon $p<0.05$). Throughput relative to Random: positive favours RB. Over-limit shards in percentage points: negative favours RB. Segments 100--119 and 200--219 are analysed separately. Per-setting values with confidence intervals: Supplementary Tables S24--S27.}
+\label{tab:eth_main}
+\begin{tabular}{l rr rr rr rr}
+\hline
+ & \multicolumn{4}{c}{Segments 100--119} & \multicolumn{4}{c}{Segments 200--219} \\
+ & \multicolumn{2}{c}{Throughput} & \multicolumn{2}{c}{Over-limit (pp)} & \multicolumn{2}{c}{Throughput} & \multicolumn{2}{c}{Over-limit (pp)} \\
+Method & range & B/W & range & B/W & range & B/W & range & B/W \\
+\hline
+Random & +0.53 to +2.06 & 9/0 & -20.5 to -1.9 & 9/0 & +0.63 to +1.77 & 9/0 & -16.8 to -1.9 & 9/0 \\
+Trust-based & +0.44 to +2.19 & 9/0 & -27.8 to +1.6 & 1/0 & +0.58 to +1.92 & 9/0 & -24.7 to +0.6 & 2/0 \\
+Hybrid & -0.16 to -0.04 & 0/1 & -4.5 to +0.0 & 1/0 & -0.16 to +0.00 & 0/2 & -2.9 to +0.0 & 0/0 \\
+RC & -0.16 to +0.10 & 0/2 & -5.7 to +0.0 & 1/0 & -- & -- & -- & -- \\
+HD-Shard+TH & -0.05 to +0.15 & 0/0 & -4.1 to +2.1 & 1/1 & -0.21 to +0.17 & 1/0 & -2.2 to +0.9 & 0/0 \\
+PN-DQN+TH & -0.03 to +0.26 & 0/0 & -4.8 to +1.4 & 1/0 & -0.04 to +0.15 & 2/0 & -2.4 to +0.9 & 0/0 \\
+TBSD & +0.45 to +1.89 & 9/0 & -16.5 to +0.5 & 3/0 & -- & -- & -- & -- \\
+TrustBal-DE & +0.04 to +0.90 & 6/0 & -19.0 to +0.0 & 6/0 & -- & -- & -- & -- \\
+TBSD+TH & +0.46 to +1.70 & 9/0 & -11.8 to +2.3 & 1/0 & +0.58 to +1.43 & 9/0 & -7.8 to +1.1 & 1/0 \\
+TrustBal-DE+TH & +0.10 to +0.87 & 4/0 & -16.8 to +0.0 & 4/0 & -- & -- & -- & -- \\
+SDE & +0.43 to +1.77 & 9/0 & -14.7 to +0.0 & 1/0 & -- & -- & -- & -- \\
+SDE+TH & +0.46 to +1.30 & 9/0 & -2.0 to +2.1 & 0/0 & +0.59 to +0.99 & 9/0 & -0.5 to +1.9 & 0/1 \\
+TbDd-PPO & +0.23 to +1.74 & 8/0 & -20.6 to -0.2 & 7/0 & -- & -- & -- & -- \\
+TbDd-PPO+TH & +0.17 to +1.41 & 8/0 & -17.8 to -0.8 & 8/0 & -- & -- & -- & -- \\
+HydraChain+TH & +0.23 to +1.30 & 7/0 & -17.6 to -0.7 & 5/0 & -- & -- & -- & -- \\
+SmartChain+TH & +0.39 to +1.73 & 9/0 & -18.4 to +0.3 & 5/0 & -- & -- & -- & -- \\
+\hline
+\end{tabular}
+\end{table}

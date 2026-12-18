@@ -2,3 +2,4 @@ __pycache__/
 *.pyc
 *.jsonl
 .venv/
+revision/12_ethereum/traces/

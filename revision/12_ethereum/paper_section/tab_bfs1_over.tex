@@ -1,0 +1,28 @@
+\begin{table}[ht]
+\centering
+\footnotesize
+\caption{Ethereum traffic, segments 100--119, connected sample: RB $-$ method, over-limit shards, percentage points (mean over 20 segments). Bold: Holm-adjusted exact Wilcoxon $p<0.05$ (Holm over the methods of the batch, per setting and metric). $^\dagger$: significant on synthetic traffic with the opposite sign.}
+\label{tab:eth_bfs1_over}
+\begin{tabular}{lrrrrrrrrr}
+\hline
+Method & S1 & S2 & S3 & S4 & S5 & S6 & S7 & S8 & S9 \\
+\hline
+Random & \textbf{-12.2} & \textbf{-1.9} & \textbf{-13.6} & \textbf{-3.2} & \textbf{-13.4} & \textbf{-12.3} & \textbf{-11.6} & \textbf{-9.7} & \textbf{-20.5} \\
+Trust-based & +0.0 & +0.0 & +1.0 & +0.0 & +1.2 & +1.6 & -0.6 & -0.7 & \textbf{-27.8} \\
+Hybrid & +0.0 & +0.0 & -0.6 & -0.1 & +0.0$^\dagger$ & -0.6 & -3.5 & -0.9 & \textbf{-4.5} \\
+RC & -1.1 & +0.0 & -0.1 & -0.1 & -0.8 & -1.5 & -3.9 & -0.5 & \textbf{-5.7} \\
+HD-Shard+TH & +0.0 & +0.0 & +0.7 & -0.1 & +0.5 & \textbf{+2.1} & -1.3 & +0.1 & \textbf{-4.1} \\
+PN-DQN+TH & +0.0 & +0.0 & +0.5 & -0.1 & +1.0 & +1.4 & -2.8 & +0.4 & \textbf{-4.8} \\
+TBSD & -0.1 & +0.0 & -0.6 & +0.0 & +0.5$^\dagger$ & -0.8 & \textbf{-6.5} & \textbf{-5.6} & \textbf{-16.5} \\
+TrustBal-DE & -2.0 & +0.0 & \textbf{-3.3} & -0.5 & \textbf{-4.6} & \textbf{-4.0} & \textbf{-7.0} & \textbf{-5.5} & \textbf{-19.0} \\
+TBSD+TH & +0.0 & +0.0 & +0.9 & +0.0 & +1.2 & +1.6 & +0.5 & +2.3 & \textbf{-11.8} \\
+TrustBal-DE+TH & -0.8 & +0.0 & \textbf{-3.2} & -0.2 & \textbf{-2.4} & -1.6 & \textbf{-4.0} & -1.5 & \textbf{-16.8} \\
+SDE & +0.0 & +0.0 & -0.6 & +0.0 & -0.6 & -1.3 & -3.0 & -2.2 & \textbf{-14.7} \\
+SDE+TH & +0.0 & +0.0 & +0.7 & +0.0 & +1.1 & +1.4 & +0.1 & +2.1 & -2.0 \\
+TbDd-PPO & -3.9 & -0.2 & \textbf{-10.3} & \textbf{-3.1} & \textbf{-9.7} & \textbf{-8.3} & \textbf{-9.5} & \textbf{-7.0} & \textbf{-20.6} \\
+TbDd-PPO+TH & \textbf{-1.9} & -0.8 & \textbf{-8.9} & \textbf{-3.0} & \textbf{-9.1} & \textbf{-8.1} & \textbf{-8.1} & \textbf{-6.1} & \textbf{-17.8} \\
+HydraChain+TH & -1.8 & -0.7 & \textbf{-5.9} & -1.4 & \textbf{-11.3} & \textbf{-8.0} & \textbf{-9.7} & -4.1 & \textbf{-17.6} \\
+SmartChain+TH & \textbf{-1.9} & -0.1 & -2.4 & \textbf{-1.5} & \textbf{-7.0} & \textbf{-5.6} & -4.7 & +0.3 & \textbf{-18.4} \\
+\hline
+\end{tabular}
+\end{table}

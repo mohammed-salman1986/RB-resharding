@@ -1,0 +1,26 @@
+{
+ "frozen_utc": "2026-12-18T15:30:26Z",
+ "request": "expert second review of item 11 (RB_Item11_Second_Review_AR), new experiment priority 1",
+ "v3_code_sha256": "0da5b68afc7fcfdb7669ed0f2d25d6a60ae1a9b523e225309b22d41ed29e9137",
+ "files": {
+  "hdshard_v3/baselines2026.py": "30e69097d8befb4251123f68cf42e2a5dc5a2f25157796fa6aaf92683904529b",
+  "hdshard_v3/trace.py": "55e357ef36632e3dfdaeb9d4f45d26936ff1501715caa611c317242020445af7",
+  "hdshard_v3/sim3.py": "f92615ad39f0571d2d6432714cc739fea8f40524e8239411262a4c6201f312f0",
+  "revision/13_eth2026/plan_eth2026.md": "692db7fc6778061d5c15c787605fe4efdf033184b3702059b8b836a51b9a69e9",
+  "revision/13_eth2026/run_eth2026.py": "c3537e5088b7ddfd4a7b6dd66d9cc9e3d18c110d43b980735aba36d71a6d3737",
+  "revision/13_eth2026/analyze_eth2026.py": "183f5a70fa68cfaa6e3f3c47ab26693f94ea8881c0b0b04f9c7c82980eb6d50f",
+  "revision/13_eth2026/build_inputs.py": "1663b4ded593d2520ab84cfce6aabcddb94780e94bc0de5776b9b7857d5b3070",
+  "revision/12_ethereum/run_eth.py": "cf59bbb67e239149c49cf8313946158de9771d63a093cf35f1d7339cff941482",
+  "revision/12_ethereum/prepare_trace.py": "aa4718b30046599235eba55df757aed3f8836e16d0c9e0a50b472e3b38f98718",
+  "revision/12_ethereum/segments.json": "1584fdc63eeef891cb31a4aa34a891364fe9c582376bf6ee7c3e9fd3974e088c",
+  "revision/12_ethereum/calibration_bfs.json": "9c884019b1cddf50047235e7ff17cfb2d15c548f378046079257284b86fabb26",
+  "revision/12_ethereum/eth_bfs2.jsonl": "cfcc12cdd15ad737044b46a4d43ecc49a92537d9246663f67d5cbe97ba37c92e",
+  "revision/13_eth2026/input_fingerprints.csv": "ab38bb2465bdd1ad630afb7f54ed297bf2304156d7400b9b08265affebf80d93"
+ },
+ "frozen_bfs_study": {
+  "code": "67e22565",
+  "commit": "3a79563"
+ },
+ "baselines2026_note": "identical to rb-resharding item11-rev hdshard_v3/baselines2026.py (item-11 computation; logging/knn additions have no effect, item-11 CHANGES_AFTER_FREEZE change 3)",
+ "runs": "360 new (HMMShard+TH, GNN-OSS+TH x 9 cases x seeds 200-219) + 360 RB/Random verification re-runs"
+}

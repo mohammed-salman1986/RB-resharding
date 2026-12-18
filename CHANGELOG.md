@@ -1,5 +1,15 @@
 # Changelog
 
+## v15.3 (Dec 18, 2026)
+- Section 6.14: recorded Ethereum traffic (`revision/12_ethereum/`, `hdshard_v3/trace.py`; `traffic_source` switch in
+  `hdshard_v3/sim3.py`, default synthetic reproduces all earlier records). Connected sample = activity-ordered neighbour
+  expansion; segments 100-119 (17 methods, 3,060 runs) and 200-219 (8 methods, 1,440 runs), 0 failures.
+- Section 6.15 / Appendix D: baselines published in 2026 (`revision/11_baselines2026/`, `hdshard_v3/baselines2026.py`):
+  HMMShard, HMMShard-high, GNN-OSS; FT-DPP implemented and excluded after the runs (kernel not positive semidefinite in
+  our adaptation; `CHANGES_AFTER_FREEZE.md`). GNN-OSS sensitivity (`11b`), HMMShard size diagnostic (`11c`,
+  `hdshard_v3/baselines2026_diag.py`), 2026 baselines on Ethereum traffic (`13_eth2026`).
+- Seeds 1000-1002 (development), 1200-1239, 1300-1319, 1400-1439 (`SEEDS_v3.md`).
+
 ## v3-revision (16–17 Dec 2026; reply to the expert report on paper v14)
 The v2 package (`hdshard/`, `run_experiments.py`, tests, results) is unchanged: code SHA-256 af42b119… (with the
 confirmation stage). All new code is in `hdshard_v3/`, `tests_v3/` and `revision/`; see README_v3.md and MANIFEST_v3.csv.

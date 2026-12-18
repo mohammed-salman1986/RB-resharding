@@ -40,3 +40,20 @@ Each runner skips the records already present in its `.jsonl` (key = version | t
 `.jsonl` re-runs that item from scratch. Every record stores the v3 code fingerprint, its status, wall time and peak memory.
 To check one item exactly against the delivered records, run it into a new file and compare the `rows` of matching keys
 (`revision/10_delivery/check_clean.py` does this for a sample of every item).
+
+
+## v15.3 additions (Sections 6.14, 6.15, Appendix D)
+
+    python3 revision/11_baselines2026/run_baselines2026.py          # 2026 baselines, seeds 1200-1239
+    python3 revision/11_baselines2026/analyze_baselines2026_v2.py   # Table 6, Table S21 (Holm over 6)
+    python3 revision/11b_gnn_sensitivity/run_gnn_sensitivity.py && python3 revision/11b_gnn_sensitivity/analyze_gnn_sensitivity.py
+    python3 revision/11b_gnn_sensitivity/graph_density_check.py     # Table S21b
+    python3 revision/11c_hmm_sizes/run_hmm_sizes.py && python3 revision/11c_hmm_sizes/analyze_hmm_sizes.py   # Table D1, S22
+    ETH_RAW=/path/to/raw ETH_SELECTOR=bfs python3 revision/12_ethereum/prepare_trace.py build   # trace windows
+    python3 revision/12_ethereum/run_eth.py bfs1 && python3 revision/12_ethereum/run_eth.py bfs2
+    python3 revision/12_ethereum/analyze_eth.py bfs1 && python3 revision/12_ethereum/analyze_eth.py bfs2   # Table 5, S24-S29
+    python3 revision/13_eth2026/run_eth2026.py refcheck && python3 revision/13_eth2026/run_eth2026.py main
+    python3 revision/13_eth2026/analyze_eth2026.py                  # Table S23
+
+Runners skip runs already stored in their JSONL. Each folder holds its frozen plan (`plan_*.md`, `plan_freeze*.json`) and,
+where applicable, `CHANGES_AFTER_FREEZE.md`.

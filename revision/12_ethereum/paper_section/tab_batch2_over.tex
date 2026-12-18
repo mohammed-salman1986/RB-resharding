@@ -1,0 +1,19 @@
+\begin{table}[ht]
+\centering
+\footnotesize
+\caption{Ethereum traffic, segments 200--219, top-active sample (sensitivity): RB $-$ method, over-limit shards, percentage points (mean over 20 segments). Bold: Holm-adjusted exact Wilcoxon $p<0.05$ (Holm over the methods of the batch, per setting and metric). $^\dagger$: significant on synthetic traffic with the opposite sign.}
+\label{tab:eth_batch2_over}
+\begin{tabular}{lrrrrrrrrr}
+\hline
+Method & S1 & S2 & S3 & S4 & S5 & S6 & S7 & S8 & S9 \\
+\hline
+Random & \textbf{-11.5} & \textbf{-1.9} & \textbf{-13.4} & \textbf{-3.0} & \textbf{-13.0} & \textbf{-11.4} & \textbf{-10.4} & \textbf{-10.5} & \textbf{-18.9} \\
+Hybrid & -0.6 & +0.0 & -1.0 & -0.1 & \textbf{-1.4} & -1.6 & \textbf{-4.6} & \textbf{-3.3} & \textbf{-8.2} \\
+Trust-based & +0.1 & +0.0 & +0.2 & +0.0 & +0.6 & +1.4 & -0.9 & \textbf{-3.3} & \textbf{-26.8} \\
+TBSD+TH & +0.1 & +0.0 & +0.1 & +0.0 & +0.3 & +1.5 & +0.3 & +0.8 & \textbf{-9.9} \\
+SDE+TH & +0.1 & +0.0 & +0.1 & +0.0 & +0.2 & +2.0 & -0.2 & +0.4 & -0.2 \\
+HD-Shard+TH & +0.0 & +0.0 & +0.0 & +0.0 & +0.1 & +1.4 & -1.8 & -0.7 & -3.3 \\
+PN-DQN+TH & +0.1 & +0.0 & +0.1 & -0.1 & -0.1 & +1.4 & -2.9 & -1.0 & \textbf{-6.0} \\
+\hline
+\end{tabular}
+\end{table}

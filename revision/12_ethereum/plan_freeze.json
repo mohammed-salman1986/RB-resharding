@@ -1,0 +1,18 @@
+{
+ "frozen_utc": "2026-12-17T23:52:14Z",
+ "plan_sha256": "9b883ccab76d1178f7b43dccdb6006744ad261ba540a5f01009dc81a6e46423a",
+ "v3_code_sha256": "d2fa82fc46d541dfd3271bbf83499ded1af7fdff4453d46e456d3f3c836b89d1",
+ "analysis_sha256": "f45adc143697fc6ae93641530df35c32d4bfb263018eb0f028eec5f8c1699afd",
+ "extraction_sha256": {
+  "prepare_trace.py": "69fca4633d15f1baefac069cdc1a36d68bf5b7423f944ab9b8c2adf915f751b9",
+  "segments.json": "1584fdc63eeef891cb31a4aa34a891364fe9c582376bf6ee7c3e9fd3974e088c",
+  "calibration.json": "dfa3c16d9b8d0a2bbe58028a46bf9da3efff11127e925fb3c508254cfba9aa7b",
+  "calibration_conn.json": "c6aaed29c9ba928b62ff045e291a394a1d85372b9ad2fa6d8e37689d5d307b63",
+  "eth_files.csv": "2ddb2a1ad7a67f39f78e8fae72dba4104c78aa371d7b710158f2827ebc165121",
+  "common_eth.py": "4a08880541adf24c67ffa22954e1e65fff430bfc4fe49a9b7888c83109fa9897",
+  "run_eth.py": "f2dd529bc6eccfcb691ac3461eded7f753026ef737f8f1914cf64d3204ae6064"
+ },
+ "trace_module_sha256": "c70bca54df2412240fb9fa3cc88fe099053671f85611328b14a1317e3f6258c4",
+ "git_commit": "6300cb0e556793e8a7a9267a1c8d0fcdfc866129",
+ "pilot": "eth_pilot.jsonl / eth_connpilot.jsonl: 45 + 45 runs, checks passed (out/*_checks.md)"
+}
