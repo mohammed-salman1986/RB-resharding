@@ -70,7 +70,7 @@ reproduces every earlier record exactly.
 
 Author: Mohammed Falah Abbood.
 
-Citation: see `CITATION.cff` (GitHub shows it under "Cite this repository"). The v15.1 release (code and raw records) is archived on Zenodo:
+Citation: see `CITATION.cff` (GitHub shows it under "Cite this repository"). The v15.3 release is archived on Zenodo (the earlier v15.1 release: https://doi.org/10.5281/zenodo.25332746):
 https://doi.org/10.5281/zenodo.25398839
 
     Abbood, M. F. (2026). RB: Risk-Balanced Incremental Resharding for Trust-Aware IoT Blockchains
