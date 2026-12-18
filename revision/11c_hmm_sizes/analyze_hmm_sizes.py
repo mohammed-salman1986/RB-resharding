@@ -74,11 +74,13 @@ for m, lab, nd in METRICS:
         mean = lambda a: f"{np.mean([D[t][a][s][m] for s in SEEDS]):.{nd}f}"
         L.append(f"| {t} | {mean(RB)} | {mean(H)} | {mean(HS)} | {f('swap - original')} | {f('RB - swap')} | {f('RB - original')} |")
 # gap closed
-L += ["", "## Share of the RB - HMMShard gap closed by the swap version (means; descriptive)", "", "| setting | throughput | over-limit |", "|---|---|---|"]
+L += ["", "## Share of the RB - HMMShard gap closed by the swap version (means; descriptive; negative = gap widened)", "", "| setting | throughput | over-limit |", "|---|---|---|"]
 for t in SETTINGS:
     def share(m):
         o, s_ = g(t, m, "RB - original")["diff"], g(t, m, "RB - swap")["diff"]
-        return f"{100 * (1 - s_ / o):.0f}%" if abs(o) > 1e-9 else "-"
+        if g(t, m, "RB - original")["holm_p"] >= 0.05:
+            return "- (RB - original n.s.)"
+        return f"{100 * (1 - s_ / o):.0f}%"
     L.append(f"| {t} | {share('thr_rel')} | {share('over')} |")
 tal = {}
 for x in comp:
