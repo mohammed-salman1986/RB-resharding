@@ -12,8 +12,13 @@ SETTINGS = {"50/4 h=10": dict(N=50, D=4, h=10), "100/4 h=20": dict(N=100, D=4, h
             "100/8 h=20": dict(N=100, D=8, h=20), "sigma=0.05": dict(N=100, D=8, h=20, trust_noise=0.05),
             "sigma=0.10": dict(N=100, D=8, h=20, trust_noise=0.10), "on-off 2": dict(N=100, D=8, h=20, onoff_period=2),
             "on-off 8": dict(N=100, D=8, h=20, onoff_period=8), "30%": dict(N=100, D=8, h=30)}
-METHODS = ["Random", "Trust-Safe-CST-RB+TH", "Trust-based", "SDE+TH", "NCSA-NP-a+TH",
-           "HMMShard+TH", "HMMShard-high+TH", "GNN-OSS+TH", "FT-DPP+TH", "FT-DPP-half+TH"]
+sys.path.insert(0, HERE)
+from methods2026 import ACTIVE, EXCLUDED  # noqa: E402
+# Revision 18 Dec 2026: FT-DPP+TH and FT-DPP-half+TH are excluded (CHANGES_AFTER_FREEZE.md, change 2); no new runs of them.
+# Their 720 records stay in baselines2026.jsonl for audit. METHODS = the 8 active methods + Random.
+METHODS = list(ACTIVE)
+METHODS_AS_FROZEN = ["Random", "Trust-Safe-CST-RB+TH", "Trust-based", "SDE+TH", "NCSA-NP-a+TH",
+                     "HMMShard+TH", "HMMShard-high+TH", "GNN-OSS+TH", "FT-DPP+TH", "FT-DPP-half+TH"]
 
 
 def jobs():

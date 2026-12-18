@@ -16,6 +16,7 @@
 | 900–904 | item 09, scale (time and memory) | v3 |
 | 1000–1002 | item 11, development of the 2026 baselines (exploration only) | v3 |
 | 1200–1239 | item 11, baselines published in 2026 | v3 |
+| 1300–1319 | item 11b, GNN-OSS sensitivity (development seeds, separate from the test) | v3 |
 
 A seed fixes the dishonest set, the communities and the initial allocation; traffic/drift and voting use separate
 streams (`[seed, 2026, 1]`, `[seed, 2026, 2]`). New random streams of v3: shuffled weights `[seed, 10101, path]`

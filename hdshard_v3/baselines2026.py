@@ -192,9 +192,10 @@ class GNNOSS(Agent):
     name = "GNN-OSS"
     learning = True
 
-    def __init__(self, cfg, rng, dim=16, lam=1.0, eta=1.0, mu=1.0, steps=100, lr=0.01, feats="full"):
+    def __init__(self, cfg, rng, dim=16, lam=1.0, eta=1.0, mu=1.0, steps=100, lr=0.01, feats="full", knn=None):
         super().__init__(cfg, rng)
         self.dim, self.lam, self.eta, self.mu, self.steps, self.lr, self.feats = dim, lam, eta, mu, steps, lr, feats
+        self.knn = knn      # sensitivity only (item 11b): keep each node's knn strongest edges (symmetrised); None = full graph
         nf = 2 + cfg.D if feats == "full" else 2
         s1, s2 = np.sqrt(1.0 / nf), np.sqrt(1.0 / dim)
         self.W1 = rng.normal(0, s1, (nf, dim))
@@ -219,6 +220,11 @@ class GNNOSS(Agent):
         c, rng, r = self.cfg, self.rng, obs.G
         N = c.N
         phi = obs.phi
+        if self.knn:
+            keep = np.zeros_like(phi, dtype=bool)
+            top = np.argsort(-phi, axis=1)[:, : self.knn]
+            keep[np.repeat(np.arange(N), self.knn), top.ravel()] = True
+            phi = np.where(keep | keep.T, phi, 0.0)
         X = self._features(obs)
         Wh = phi / (phi.sum(1, keepdims=True) + 1e-9) + np.eye(N)
         Wh = Wh / Wh.sum(1, keepdims=True)
@@ -228,6 +234,7 @@ class GNNOSS(Agent):
         sus = np.flatnonzero(r < c.rho_t)
         WX = Wh @ X
         loss = np.nan
+        acc_pairs = []                     # accepted non-edge suspect pairs per step (of 4N draws); logging only
         for _ in range(self.steps):
             H1 = np.tanh(WX @ self.W1)
             U = Wh @ H1 @ self.W2
@@ -243,6 +250,7 @@ class GNNOSS(Agent):
                 k = 4 * N
                 I = rng.choice(sus, k); J = rng.choice(sus, k)
                 keep = (I != J) & (phi[I, J] == 0)
+                acc_pairs.append(int(keep.sum()))
                 vn, gn = _cos_grad(Z, I[keep], J[keep], np.full(int(keep.sum()), 1.0 / k))
                 l_rep += self.eta * vn
                 dZ += self.lam * self.eta * gn
@@ -267,7 +275,8 @@ class GNNOSS(Agent):
         self.train_s = train_wall
         self.train_cpu_s = time.process_time() - c0
         self.infer_s = time.perf_counter() - t1
-        self.log.append(dict(loss=float(loss)))
+        self.log.append(dict(loss=float(loss), sus=int(sus.size), sus_pairs=float(np.mean(acc_pairs)) if acc_pairs else 0.0,
+                             pair_draws=4 * N if sus.size >= 2 else 0))
         return alloc
 
 
