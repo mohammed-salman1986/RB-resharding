@@ -1,0 +1,15 @@
+{
+ "frozen_utc": "2026-12-18T15:33:48Z",
+ "request": "expert second review of item 11, new experiment priority 2 (diagnostic)",
+ "v3_code_sha256": "260383b8c66c772ad939a868f800a773946e448f5b4ea658af5d8a58ad21832d",
+ "files": {
+  "hdshard_v3/baselines2026.py": "30e69097d8befb4251123f68cf42e2a5dc5a2f25157796fa6aaf92683904529b",
+  "hdshard_v3/baselines2026_diag.py": "f355023ae9c72626ff9922fd3817ae9c13c6e220d0d41e22b6f7bc638bd63244",
+  "revision/11c_hmm_sizes/plan_hmm_sizes.md": "71d3b6ba5059ad0a8097002d29780bf535d2b681bf114d9a60ab331012e903c2",
+  "revision/11c_hmm_sizes/run_hmm_sizes.py": "935a3d8a8513a071f930d13fb5a3dab29e23f837c19bd883e8fc04da1afec20b",
+  "revision/11c_hmm_sizes/analyze_hmm_sizes.py": "645d60ea7e0e5f403b32160df3994d126bc2b89199bca03ea34d0a9789df0f1f"
+ },
+ "seeds": "1400-1439 (new)",
+ "runs": "1,440",
+ "note": "swap version smoke-tested only on development seed 1000 (100/8) before the freeze"
+}
